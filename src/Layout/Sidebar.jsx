@@ -32,18 +32,18 @@ const menuItems = [
       },
     ],
   },
-  {
-    text: "Products",
-    icon: <BsEyeglasses />,
-    subItems: [
-      { to: "/products", icon: <BsEyeglasses />, text: "Product List" },
-      {
-        to: "/product/create",
-        icon: <FaPlus className="text-sm" />,
-        text: "Add Product",
-      },
-    ],
-  },
+  // {
+  //   text: "Products",
+  //   icon: <BsEyeglasses />,
+  //   subItems: [
+  //     { to: "/products", icon: <BsEyeglasses />, text: "Product List" },
+  //     {
+  //       to: "/product/create",
+  //       icon: <FaPlus className="text-sm" />,
+  //       text: "Add Product",
+  //     },
+  //   ],
+  // },
   {
     text: "Testimonials",
     icon: <BsEyeglasses />,
@@ -64,18 +64,18 @@ const menuItems = [
       { to: "/users/add", icon: <FaUserPlus />, text: "Add User" },
     ],
   },
-  {
-    icon: <BiCategory />,
-    text: "Category",
-    subItems: [
-      { to: "/category", icon: <BiCategory />, text: "Category List" },
-      {
-        to: "/category/create",
-        icon: <TbCategoryPlus />,
-        text: "Add Category",
-      },
-    ],
-  },
+  // {
+  //   icon: <BiCategory />,
+  //   text: "Category",
+  //   subItems: [
+  //     { to: "/category", icon: <BiCategory />, text: "Category List" },
+  //     {
+  //       to: "/category/create",
+  //       icon: <TbCategoryPlus />,
+  //       text: "Add Category",
+  //     },
+  //   ],
+  // },
 
   { to: "/contact-list", icon: <MdDashboard />, text: "Contact List" },
 ];
