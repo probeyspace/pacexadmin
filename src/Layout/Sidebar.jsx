@@ -113,7 +113,7 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
         } md:translate-x-0`}
       >
         <div className="flex items-center justify-between p-4">
-          <h1 className="text-lg font-bold">FARADIC</h1>
+          <h1 className="text-lg font-bold">PACEX</h1>
           <FiMenu
             className="cursor-pointer text-xl md:hidden"
             onClick={toggleSidebar}
