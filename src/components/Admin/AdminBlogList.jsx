@@ -96,7 +96,7 @@ const AdminBlogList = () => {
                   {blog.categories?.map(c => c.category.name).join(', ') || 'None'}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-gray-500">
-                  {new Date(blog.created_at).toLocaleDateString()}
+                  {new Date(blog.createdAt).toLocaleDateString()}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                   <button

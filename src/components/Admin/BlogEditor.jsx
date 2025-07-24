@@ -195,7 +195,7 @@ const BlogEditor = ({ editMode = false }) => {
         );
       }
 
-      navigate("/blogs/list");
+      navigate("/blog/list");
     } catch (err) {
       setError(err.response?.data?.message || "An error occurred");
       console.error(err);
