@@ -49,9 +49,10 @@ const BlogEditor = ({ editMode = false }) => {
             `${import.meta.env.VITE_API_URL}/blogs/${id}?include=categories`
           );
           const blog = response.data.data;
-          setTitle(blog.title);
-          setAuthor(blog.author);
-          setContent(blog.content);
+          setTitle(blog.title || "");
+          setAuthor(blog.author || "");
+          setContent(blog.content || "");
+
           if (blog.imageUrl) {
             setExistingImageUrl(blog.imageUrl);
             setImagePreview(blog.imageUrl);
@@ -271,18 +272,17 @@ const BlogEditor = ({ editMode = false }) => {
             <h3 className="text-sm font-medium text-gray-700 mb-2">
               Select Existing Categories
             </h3>
-            {categories.length === 0 ? (
+            {!categories || categories.length === 0 ? (
               <p className="text-sm text-gray-500">No categories available</p>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {categories.map((category) => (
                   <div
                     key={category.id}
-                    className={`p-3 border rounded-lg cursor-pointer transition-colors ${
-                      selectedCategories.includes(category.id)
+                    className={`p-3 border rounded-lg cursor-pointer transition-colors ${selectedCategories.includes(category.id)
                         ? "border-blue-500 bg-blue-50"
                         : "border-gray-200 hover:bg-gray-50"
-                    }`}
+                      }`}
                     onClick={() => handleCategoryToggle(category.id)}
                   >
                     {category.imageUrl && (
@@ -297,7 +297,7 @@ const BlogEditor = ({ editMode = false }) => {
                         id={`category-${category.id}`}
                         type="checkbox"
                         checked={selectedCategories.includes(category.id)}
-                        onChange={() => {}}
+                        onChange={() => { }}
                         className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                       />
                       <label
@@ -465,8 +465,8 @@ const BlogEditor = ({ editMode = false }) => {
             {loading
               ? "Processing..."
               : editMode
-              ? "Update Post"
-              : "Publish Post"}
+                ? "Update Post"
+                : "Publish Post"}
           </button>
         </div>
       </form>
@@ -475,3 +475,4 @@ const BlogEditor = ({ editMode = false }) => {
 };
 
 export default BlogEditor;
+
