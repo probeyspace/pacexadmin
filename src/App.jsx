@@ -16,6 +16,10 @@ import BannerForm from "./components/Banners/BannerForm";
 import BannerList from "./components/Banners/BannerList";
 import TestimonialList from "./components/Testimonials/TestimonialList";
 import CreateTestimonial from "./components/Testimonials/CreateTestimonial";
+import ProposalsList from "./components/Proposals/ProposalsList";
+import CareerList from "./components/Career/CareerList";
+import NewsletterStats from "./components/Newsletter/NewsletterList";
+import NewsletterList from "./components/Newsletter/NewsletterList";
 
 function App() {
   useCurrentUser();
@@ -41,6 +45,9 @@ function App() {
           <Route path="/product/create" element={<AddDroneForm />} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/contact-list" element={<ContactList />} />
+          <Route path="/proposals-list" element={<ProposalsList />} />
+          <Route path="/career-list" element={<CareerList />} />
+          <Route path="/newsletter" element={<NewsletterList />} />
         </Route>
       </Routes>
     </>
