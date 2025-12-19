@@ -20,6 +20,8 @@ import ProposalsList from "./components/Proposals/ProposalsList";
 import CareerList from "./components/Career/CareerList";
 import NewsletterStats from "./components/Newsletter/NewsletterList";
 import NewsletterList from "./components/Newsletter/NewsletterList";
+import FaqList from "./components/Faq/FaqList";
+import BlogView from "./components/Admin/BlogView";
 
 function App() {
   useCurrentUser();
@@ -48,6 +50,8 @@ function App() {
           <Route path="/proposals-list" element={<ProposalsList />} />
           <Route path="/career-list" element={<CareerList />} />
           <Route path="/newsletter" element={<NewsletterList />} />
+          <Route path="/faq/list" element={<FaqList />} />
+          <Route path="blog/:id" element={<BlogView />} />
         </Route>
       </Routes>
     </>

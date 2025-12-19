@@ -11,7 +11,6 @@ import {
   RiArrowRightSLine,
   RiCloseLine
 } from "react-icons/ri";
-import { FaBlog } from "react-icons/fa";
 
 const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
   const location = useLocation();
@@ -52,11 +51,17 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
       icon: <RiBriefcaseLine />,
       text: "Careers"
     },
-        {
+    {
       type: "link",
       to: "/newsletter",
       icon: <RiBriefcaseLine />,
       text: "Newsletter"
+    },
+    {
+      type: "link",
+      to: "/faq/list",
+      icon: <RiBriefcaseLine />,
+      text: "FAQ Section"
     },
   ];
 
@@ -90,19 +95,19 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
         flex flex-col w-72
         bg-gradient-to-b from-gray-900 to-gray-800
         border-r border-gray-700
-        transition-transform duration-300
+        transition-transform duration-300 ease-in-out
         ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
-        
+
         {/* Logo Only - Big and Left Aligned */}
-        <div className="px-6 py-5 border-b border-gray-700">
+        <div className="px-6 py-5 border-b border-gray-700 flex-shrink-0">
           <div className="flex items-center justify-between">
             {/* Large Logo - Left Aligned */}
             <div className="w-full">
-              <img 
-                src="/images/logo-1.png" 
+              <img
+                src="/images/logo-1.png"
                 alt="PaceX Sports Logo"
-                className="h-18 w-auto max-w-[200px] object-contain"
+                className="h-16 w-auto max-w-[180px] object-contain"
                 onError={(e) => {
                   e.target.style.display = 'none';
                   // Fallback
@@ -117,20 +122,20 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
                 <div className="text-2xl font-bold text-white">PACEX SPORTS</div>
               </div>
             </div>
-            
+
             {/* Close button for mobile */}
             <button
               onClick={toggleSidebar}
-              className="lg:hidden p-2 hover:bg-gray-700 rounded"
+              className="lg:hidden p-2 hover:bg-gray-700 rounded-lg transition-colors"
             >
-              <RiCloseLine className="text-gray-300" />
+              <RiCloseLine className="text-gray-300 text-xl" />
             </button>
           </div>
         </div>
 
-        {/* Navigation Menu */}
-        <div className="flex-1 px-4 py-6">
-          <div className="space-y-2">
+        {/* Navigation Menu - Scrollable area */}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4">
+          <div className="space-y-1">
             {menuItems.map((item, index) => {
               if (item.type === "link") {
                 const active = isActive(item.to, item.exact);
@@ -142,6 +147,7 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
                     className={`
                       flex items-center gap-3 px-4 py-3 rounded-lg
                       transition-all duration-150
+                      hover:no-underline
                       ${active
                         ? 'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-white border-l-3 border-blue-500'
                         : 'text-gray-300 hover:bg-gray-700/50 hover:text-white'
@@ -151,7 +157,7 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
                     <div className={`text-xl ${active ? 'text-blue-400' : 'text-gray-400'}`}>
                       {item.icon}
                     </div>
-                    <span className="font-medium">{item.text}</span>
+                    <span className="font-medium text-sm">{item.text}</span>
                   </Link>
                 );
               }
@@ -161,12 +167,13 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
                 const hasActiveChild = item.subItems?.some(sub => isActive(sub.to));
 
                 return (
-                  <div key={index} className="space-y-2">
+                  <div key={index} className="space-y-1">
                     <button
                       onClick={() => toggleDropdown(item.text)}
                       className={`
                         w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg
                         transition-all duration-150
+                        hover:no-underline
                         ${hasActiveChild
                           ? 'bg-gray-700/50 text-white'
                           : 'text-gray-300 hover:bg-gray-700/50 hover:text-white'
@@ -177,41 +184,45 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
                         <div className={`text-xl ${hasActiveChild ? 'text-purple-400' : 'text-gray-400'}`}>
                           {item.icon}
                         </div>
-                        <span className="font-medium">{item.text}</span>
+                        <span className="font-medium text-[16px]">{item.text}</span>
                       </div>
                       {isOpen ? (
-                        <RiArrowDownSLine className="text-gray-400" />
+                        <RiArrowDownSLine className="text-gray-400 transition-transform duration-200" />
                       ) : (
-                        <RiArrowRightSLine className="text-gray-400" />
+                        <RiArrowRightSLine className="text-gray-400 transition-transform duration-200" />
                       )}
                     </button>
-                    
+
+                    {/* DROPDOWN CONTENT - NO SCROLLBAR */}
                     <div className={`
-                      ml-8 space-y-1
-                      transition-all duration-200
-                      ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}
+                      ml-8
+                      transition-all duration-200 ease-in-out
+                      ${isOpen ? 'opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}
                     `}>
-                      {item.subItems?.map((subItem, subIndex) => {
-                        const isSubActive = isActive(subItem.to);
-                        return (
-                          <Link
-                            key={subIndex}
-                            to={subItem.to}
-                            onClick={() => window.innerWidth < 1024 && toggleSidebar()}
-                            className={`
-                              flex items-center gap-3 px-3 py-2 rounded text-sm
-                              transition-all duration-150
-                              ${isSubActive
-                                ? 'text-blue-400'
-                                : 'text-gray-400 hover:text-gray-300'
-                              }
-                            `}
-                          >
-                            <div className={`h-2 w-2 rounded-full ${isSubActive ? 'bg-blue-500' : 'bg-gray-600'}`}></div>
-                            <span>{subItem.text}</span>
-                          </Link>
-                        );
-                      })}
+                      <div className="space-y-1 pt-1">
+                        {item.subItems?.map((subItem, subIndex) => {
+                          const isSubActive = isActive(subItem.to);
+                          return (
+                            <Link
+                              key={subIndex}
+                              to={subItem.to}
+                              onClick={() => window.innerWidth < 1024 && toggleSidebar()}
+                              className={`
+                                flex items-center gap-3 px-3 py-2 rounded
+                                transition-all duration-150
+                                hover:no-underline
+                                ${isSubActive
+                                  ? 'text-blue-400 bg-blue-900/20'
+                                  : 'text-gray-400 hover:text-gray-300 hover:bg-gray-700/30'
+                                }
+                              `}
+                            >
+                              <div className={`h-1.5 w-1.5 rounded-full ${isSubActive ? 'bg-blue-500' : 'bg-gray-600'}`}></div>
+                              <span className="text-[14px]">{subItem.text}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 );
@@ -221,18 +232,18 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
           </div>
         </div>
 
-        {/* Logout Section */}
-        <div className="px-4 py-5 border-t border-gray-700">
+        {/* Logout Section - Fixed at bottom */}
+        <div className="px-4 py-4 border-t border-gray-700 flex-shrink-0">
           <Link
             to="/login"
             onClick={() => {
               localStorage.removeItem('token');
               window.innerWidth < 1024 && toggleSidebar();
             }}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-red-900/30 hover:text-red-400 transition-all duration-150"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-red-900/30 hover:text-red-400 transition-all duration-150 hover:no-underline"
           >
             <RiLogoutBoxLine className="text-xl" />
-            <span className="font-medium">Logout</span>
+            <span className="font-medium text-base">Logout</span>
           </Link>
         </div>
       </aside>
