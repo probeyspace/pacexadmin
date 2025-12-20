@@ -3,8 +3,8 @@ import { LayoutDashboard, Users, Settings, FileText } from "lucide-react";
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center p-6">
-      <div className="bg-white/20 backdrop-blur-xl shadow-2xl rounded-3xl p-10 w-full max-w-4xl border border-white/30">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-indigo-900 flex items-center justify-center p-6">
+      <div className="bg-white/10 backdrop-blur-xl shadow-2xl rounded-3xl p-10 w-full max-w-4xl border border-white/30">
         
         {/* Logo Section */}
         <div className="flex items-center justify-center mb-8">
@@ -31,7 +31,7 @@ export default function Dashboard() {
           <div className="bg-white/20 backdrop-blur-xl p-6 rounded-2xl border border-white/20 hover:bg-white/30 transition-all duration-300 hover:scale-105">
             <div className="flex items-center space-x-4">
               <div className="p-3 bg-white/20 rounded-lg">
-                {/* Overview 图标已添加 */}
+                 
                 <LayoutDashboard className="text-white h-8 w-8" />
               </div>
               <div>
