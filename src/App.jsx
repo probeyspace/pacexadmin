@@ -53,7 +53,6 @@ function App() {
           <Route path="/newsletter" element={<NewsletterList />} />
           <Route path="/faq/list" element={<FaqList />} />
           <Route path="blog/:id" element={<BlogView />} />
-
         </Route>
       </Routes>
     </>
