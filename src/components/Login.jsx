@@ -142,7 +142,7 @@ const Login = () => {
         {/* Left Side - Logo and Text */}
         <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-900 to-black text-white flex-col justify-center p-12">
           <div className="max-w-md mx-auto">
-            <div className="mb-8">
+            <div className="mb-4">
               {/* <h1 className="text-5xl font-bold tracking-wide">HOTLINE</h1> */}
               <img src="/images/logo-1.png" alt="HOTLINE Logo" className="h-22" />
               <div className="h-1 w-20 bg-white mt-2"></div>
@@ -179,7 +179,7 @@ const Login = () => {
           <div className="max-w-md w-full mx-auto">
             {/* Mobile Logo */}
             <div className="mb-10 lg:hidden">
-              <h1 className="text-4xl font-bold text-gray-900 dark-text-white">HOTLINE</h1>
+              <h1 className="text-4xl font-bold text-gray-900 dark-text-white">Pacex Sports</h1>
               <div className="h-1 w-16 bg-gray-900 dark:bg-white mt-2"></div>
               <p className="text-gray-600 dark-text-gray-300 mt-4">
                 Welcome to PaceX Admin Dashboard.
