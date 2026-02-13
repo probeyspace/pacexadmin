@@ -143,8 +143,8 @@ const Login = () => {
         <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-900 to-black text-white flex-col justify-center p-12">
           <div className="max-w-md mx-auto">
             <div className="mb-4">
-              {/* <h1 className="text-5xl font-bold tracking-wide">HOTLINE</h1> */}
-              <img src="/images/logo-1.png" alt="HOTLINE Logo" className="h-22" />
+              {/* <h1 className="text-5xl font-bold tracking-wide">Pacex</h1> */}
+              <img src="/images/logo-1.png" alt="PaceX Logo" className="h-22" />
               <div className="h-1 w-20 bg-white mt-2"></div>
             </div>
             
