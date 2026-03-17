@@ -9,7 +9,8 @@ import {
   RiLogoutBoxLine,
   RiArrowDownSLine,
   RiArrowRightSLine,
-  RiCloseLine
+  RiCloseLine,
+  RiBarChartLine
 } from "react-icons/ri";
 
 const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
@@ -38,6 +39,12 @@ const Sidebar = ({ mobileSidebarOpen, toggleSidebar }) => {
       to: "/contact-list",
       icon: <RiContactsLine />,
       text: "Contacts"
+    },
+    {
+      type: "link",
+      to: "/assessment-list",
+      icon: <RiBarChartLine />,
+      text: "Assessments"
     },
     {
       type: "link",

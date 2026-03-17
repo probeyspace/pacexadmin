@@ -22,7 +22,8 @@ import NewsletterStats from "./components/Newsletter/NewsletterList";
 import NewsletterList from "./components/Newsletter/NewsletterList";
 import FaqList from "./components/Faq/FaqList";
 import BlogView from "./components/Admin/BlogView";
- 
+import AssessmentList from "./components/Assessment/AssessmentList";
+
 
 function App() {
   useCurrentUser();
@@ -48,6 +49,7 @@ function App() {
           <Route path="/product/create" element={<AddDroneForm />} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/contact-list" element={<ContactList />} />
+          <Route path="/assessment-list" element={<AssessmentList />} />
           <Route path="/proposals-list" element={<ProposalsList />} />
           <Route path="/career-list" element={<CareerList />} />
           <Route path="/newsletter" element={<NewsletterList />} />
